@@ -6,9 +6,9 @@ Locale: en-IN
 
 Purpose: Price, route, day-by-day plan, inclusions and payment for the Dubai journey
 
-Content updated: 2026-10-31
+Content updated: 2026-12-06
 
-Source revision: 0234982+build-2026-10-31
+Source revision: 6d39f16+build-2026-12-06
 
 Maintenance owner: The Wanderlust Explorers website owner
 
