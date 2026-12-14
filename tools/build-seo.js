@@ -210,6 +210,7 @@ function between(file, tag, html) {
   between("index.html", "hero", h && /^photo-/.test(h.img) ? `<link rel="preload" as="image" fetchpriority="high" href="${img(h.img, 1600)}" imagesrcset="${srcset(h.img)}" imagesizes="100vw">` : ""); }   // must match the slideshow (SiteData.srcset)
 // the address in the homepage FAQ, its structured data and the policies footer
 between("index.html", "office", esc(officeLine));
+between("index.html", "visit", esc(officeLine));   // the closing contact block
 between("policies.html", "office", esc(officeLine));
 { const f = path.join(ROOT, "index.html"), json = v => JSON.stringify(v).replace(/</g, "\\u003c");
   const address = { "@type": "PostalAddress", streetAddress: OFFICE.street, addressLocality: OFFICE.city, addressRegion: OFFICE.region, ...(OFFICE.pin ? { postalCode: OFFICE.pin } : {}), addressCountry: "IN" };

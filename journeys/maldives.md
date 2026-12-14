@@ -8,7 +8,7 @@ Purpose: Price, route, day-by-day plan, inclusions and payment for the Maldives 
 
 Content updated: 2026-12-14
 
-Source revision: e87500f+build-2026-12-14
+Source revision: e88f84d+build-2026-12-14
 
 Maintenance owner: The Wanderlust Explorers website owner
 
