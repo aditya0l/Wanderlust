@@ -4,7 +4,13 @@ window.SITE_DEFAULT = {
   "contact": {
     "phone": "+91 77379 30736",
     "whatsapp": "917737930736",
-    "email": "info@thewanderlustexplorers.com"
+    "email": "info@thewanderlustexplorers.com",
+    "address": {
+      "street": "303, D-Block, Shree Ram South Court, Goner Road, Jagatpura, Jaipur, Rajasthan",
+      "city": "Jaipur",
+      "region": "Rajasthan",
+      "pin": "302040"
+    }
   },
   "slides": [
     {
@@ -1256,7 +1262,7 @@ window.SITE_DEFAULT = {
   },
   "stats": {
     "enquiries30": {},
-    "countedAt": "2026-12-06T15:08:31.975Z"
+    "countedAt": "2026-12-14T10:48:37.439Z"
   },
-  "syncedAt": "2026-12-06T15:08:31.976Z"
+  "syncedAt": "2026-12-14T10:48:37.441Z"
 };

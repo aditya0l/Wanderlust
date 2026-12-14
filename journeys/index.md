@@ -8,7 +8,7 @@ Purpose: Every journey with its duration, route and starting price, grouped into
 
 Content updated: 2026-12-14
 
-Source revision: e88f84d+build-2026-12-14
+Source revision: 21e2198+build-2026-12-14
 
 Maintenance owner: The Wanderlust Explorers website owner
 
