@@ -23,6 +23,9 @@ const visible = S.packages.filter(p => p.visible !== false);
 const REV = JSON.parse(fs.readFileSync(path.join(ROOT, "data/reviews.json"), "utf8"));
 // the rating shown on the site: what the admin Reviews tab published (site.googleRating), else data/reviews.json
 if (S.googleRating && +S.googleRating.value > 0 && +S.googleRating.count > 0) REV.rating = `${(+S.googleRating.value).toFixed(1)} on Google from ${Math.round(+S.googleRating.count)} reviews`;
+// the office address: what the admin Office address tab published (contact.address), else data/office.json
+const OFFICE = C.address && C.address.street ? C.address : JSON.parse(fs.readFileSync(path.join(ROOT, "data/office.json"), "utf8"));
+const officeLine = [OFFICE.street, OFFICE.city, `${OFFICE.region || ""} ${OFFICE.pin || ""}`].map(x => String(x || "").trim()).filter(Boolean).join(", ");
 const revFor = id => { const own = REV.reviews.filter(r => r.journeys.includes(id)); return own.length ? own : REV.reviews.filter(r => r.journeys.includes("*")); };
 const itin = id => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/itineraries", id + ".json"), "utf8")); } catch (e) { return null; } };
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -118,7 +121,7 @@ ${body}
 <footer><div class="wrap">
 <p><b>Journeys from India</b></p>
 <nav class="others" aria-label="All journeys">${visible.map(o => `<a href="/journeys/${o.id}">${esc(o.name)}, ${o.nights} nights</a>`).join("")}</nav>
-<p>The Wanderlust Explorers · Office 501, 5th floor, R-Tech Capital Mall, Mahal Road, Jaipur, Rajasthan 302017 · <a href="tel:${C.phone.replace(/\s/g, "")}">${esc(C.phone)}</a> · <a href="mailto:${C.email}">${esc(C.email)}</a></p>
+<p>The Wanderlust Explorers · ${esc(officeLine)} · <a href="tel:${C.phone.replace(/\s/g, "")}">${esc(C.phone)}</a> · <a href="mailto:${C.email}">${esc(C.email)}</a></p>
 <p><a href="/#about">About us</a> · <a href="https://www.instagram.com/thewanderlustexplorers/" rel="noopener me">Instagram @thewanderlustexplorers</a> · Rated ${esc(REV.rating)}: <a href="${esc(REV.source)}">read the reviews on Google</a>. Prices are indicative. <a href="/policies">Terms, cancellation, refund and privacy policies</a>.</p>
 </div></footer>
 </body>
@@ -205,6 +208,14 @@ function between(file, tag, html) {
 // the first hero photo starts downloading from the head, before the scripts that build the slideshow
 { const h = (S.slides || [])[0];
   between("index.html", "hero", h && /^photo-/.test(h.img) ? `<link rel="preload" as="image" fetchpriority="high" href="${img(h.img, 1600)}" imagesrcset="${srcset(h.img)}" imagesizes="100vw">` : ""); }   // must match the slideshow (SiteData.srcset)
+// the address in the homepage FAQ, its structured data and the policies footer
+between("index.html", "office", esc(officeLine));
+between("policies.html", "office", esc(officeLine));
+{ const f = path.join(ROOT, "index.html"), json = v => JSON.stringify(v).replace(/</g, "\\u003c");
+  const address = { "@type": "PostalAddress", streetAddress: OFFICE.street, addressLocality: OFFICE.city, addressRegion: OFFICE.region, ...(OFFICE.pin ? { postalCode: OFFICE.pin } : {}), addressCountry: "IN" };
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8")
+    .replace(/"address": ?\{[^{}]*\}/, () => `"address": ${json(address)}`)
+    .replace(/("text": ?"Our office is ).*?(\. Most journeys)/, (m, a, b) => a + json(officeLine).slice(1, -1) + b)); }
 between("index.html", "rating", `Rated ${esc(REV.rating)}.`);   // the number under the reviews carousel: edit "rating" in data/reviews.json
 between("index.html", "journeys", `<div><span class="label">Journeys</span><ul><li><a href="/journeys">All journeys</a></li>${visible.map(p => `<li><a href="/journeys/${p.id}">${esc(p.name)}</a></li>`).join("")}</ul></div>`);
 const mdLite = body => String(body || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => /^#{2,3}\s/.test(l) ? `<h2>${esc(l.replace(/^#+\s*/, ""))}</h2>` : /^[-*]\s/.test(l) ? `<p>• ${esc(l.slice(2))}</p>` : `<p>${esc(l)}</p>`).join("");
@@ -284,7 +295,7 @@ The Wanderlust Explorers was co-founded by Tanushka Jain and Prateek Singh.
 - Email: ${C.email}
 - Instagram: https://www.instagram.com/thewanderlustexplorers/
 - Planning desk: 09:00–19:00 IST. Travel support: 24 hours a day during your trip.
-- Office: Office 501, 5th floor, R-Tech Capital Mall, Mahal Road, Jaipur, Rajasthan 302017, India.
+- Office: ${officeLine}, India.
 
 ## What does the agency arrange?
 

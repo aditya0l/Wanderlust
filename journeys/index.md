@@ -6,9 +6,9 @@ Locale: en-IN
 
 Purpose: Every journey with its duration, route and starting price, grouped into India and abroad
 
-Content updated: 2026-12-06
+Content updated: 2026-12-14
 
-Source revision: 6d39f16+build-2026-12-06
+Source revision: e87500f+build-2026-12-14
 
 Maintenance owner: The Wanderlust Explorers website owner
 

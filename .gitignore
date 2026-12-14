@@ -3,3 +3,4 @@
 
 tools/.photo-cache/
 tools/.build/
+__pycache__/

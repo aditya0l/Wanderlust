@@ -74,7 +74,7 @@ SiteData.ready.then(() => {
   async function open() { $("gate").hidden = true; $("admin").hidden = false; loadEnquiries(); if (SiteData.hasDraft()) $("statusText").textContent = "Saved in this browser"; counts(); go(location.hash.slice(1) || "packages"); }
 
   /* ---------- tabs ---------- */
-  const VIEWS = { packages: vPackages, slides: vSlides, sounds: vSounds, partners: vPartners, search: vSearch, reviews: vReviews, legal: vLegal, customers: vCustomers, enquiries: vEnquiries, publish: vPublish };
+  const VIEWS = { packages: vPackages, slides: vSlides, sounds: vSounds, partners: vPartners, search: vSearch, reviews: vReviews, office: vOffice, legal: vLegal, customers: vCustomers, enquiries: vEnquiries, publish: vPublish };
   function go(t) { if (!VIEWS[t]) t = "packages"; tab = t; history.replaceState(null, "", "#" + t); document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); VIEWS[t]($("main")); }
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
   $("saveBtn").addEventListener("click", save);
@@ -332,6 +332,26 @@ SiteData.ready.then(() => {
   }
 
   /* =================== policies =================== */
+  /* =================== office address =================== */
+  async function vOffice(m) {
+    const a = (site.contact.address && site.contact.address.street ? site.contact.address : await fetch("data/office.json", { cache: "no-store" }).then(r => r.json()).catch(() => ({})));
+    if (tab !== "office") return;
+    const field = (k, label, ph) => `<div class="field"><label for="o_${k}">${label}</label><input class="input" id="o_${k}" data-o="${k}" value="${esc(a[k] || "")}" placeholder="${ph}"></div>`;
+    m.innerHTML = `
+      <div class="head"><div style="display:grid;gap:6px"><h1>Office address</h1><p class="muted">Shown in the website's questions section, the policies page and every journey page, and given to Google. Change it here, then press Publish.</p></div></div>
+      <div class="card pad" style="display:grid;gap:16px">
+        <div class="form-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+          ${field("street", "Building and area", "e.g. Shree Ram South Court, Jagatpura")}${field("city", "City", "e.g. Jaipur")}${field("region", "State", "e.g. Rajasthan")}${field("pin", "PIN code", "6 digits")}
+        </div>
+        <span class="hint">The website updates within about 15 minutes of publishing. Update your Google, Justdial and TripClap listings to the same address.</span>
+      </div>`;
+    m.querySelectorAll("[data-o]").forEach(inp => inp.addEventListener("input", () => {
+      const v = {}; m.querySelectorAll("[data-o]").forEach(x => { v[x.dataset.o] = x.value.trim(); });
+      if (v.street) site.contact.address = v; else delete site.contact.address;
+      markDirty();
+    }));
+  }
+
   /* =================== google rating =================== */
   function vReviews(m) {
     const g = site.googleRating || {};
