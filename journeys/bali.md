@@ -6,9 +6,9 @@ Locale: en-IN
 
 Purpose: Price, route, day-by-day plan, inclusions and payment for the Bali journey
 
-Content updated: 2026-12-14
+Content updated: 2026-12-16
 
-Source revision: 21e2198+build-2026-12-14
+Source revision: 8ad08d7+build-2026-12-16
 
 Maintenance owner: The Wanderlust Explorers website owner
 

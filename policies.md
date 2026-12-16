@@ -6,9 +6,9 @@ Locale: en-IN
 
 Purpose: The agency's terms and conditions, cancellation policy, refund policy and privacy policy
 
-Content updated: 2026-12-14
+Content updated: 2026-12-16
 
-Source revision: 21e2198+build-2026-12-14
+Source revision: 8ad08d7+build-2026-12-16
 
 Maintenance owner: The Wanderlust Explorers website owner
 

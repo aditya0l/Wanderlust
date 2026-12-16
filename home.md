@@ -6,9 +6,9 @@ Locale: en-IN
 
 Purpose: Who the agency is, what it arranges, how to contact and pay, and every journey on offer
 
-Content updated: 2026-12-14
+Content updated: 2026-12-16
 
-Source revision: 21e2198+build-2026-12-14
+Source revision: 8ad08d7+build-2026-12-16
 
 Maintenance owner: The Wanderlust Explorers website owner
 
@@ -20,7 +20,7 @@ A travel agency based in Jaipur, Rajasthan, that arranges holiday packages, flig
 
 ## Who runs the agency?
 
-The Wanderlust Explorers was co-founded by Tanushka Jain and Prateek Singh.
+The Wanderlust Explorers was founded by Prateek Singh.
 
 ## How do I contact the team?
 
@@ -28,7 +28,7 @@ The Wanderlust Explorers was co-founded by Tanushka Jain and Prateek Singh.
 - Email: info@thewanderlustexplorers.com
 - Instagram: https://www.instagram.com/thewanderlustexplorers/
 - Planning desk: 09:00–19:00 IST. Travel support: 24 hours a day during your trip.
-- Office: 303, D-Block, Shree Ram South Court, Goner Road, Jagatpura, Jaipur, Rajasthan, Jaipur, Rajasthan 302040, India.
+- Office: 303, D-Block, Shree Ram South Court, Goner Road, Jagatpura, Jaipur, Rajasthan 302017, India.
 
 ## What does the agency arrange?
 

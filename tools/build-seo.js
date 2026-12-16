@@ -288,7 +288,7 @@ A travel agency based in Jaipur, Rajasthan, that arranges holiday packages, flig
 
 ## Who runs the agency?
 
-The Wanderlust Explorers was co-founded by Tanushka Jain and Prateek Singh.
+The Wanderlust Explorers was founded by Prateek Singh.
 
 ## How do I contact the team?
 
